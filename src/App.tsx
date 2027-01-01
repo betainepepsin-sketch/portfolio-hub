@@ -275,7 +275,7 @@ export default function App() {
           absolute
           z-20
           left-[51%]
-          top-[51%]
+          top-[46%]
           w-[88vw]
           max-w-[760px]
           -translate-x-1/2
