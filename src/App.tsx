@@ -353,7 +353,7 @@ export default function App() {
                   transition-[transform,filter]
                   duration-150
                   ease-out
-                  ${index > 0 ? '-mt-[34px] sm:-mt-[42px]' : ''}
+                  ${index > 0 ? '-mt-[22px] sm:-mt-[28px]' : ''}
                   ${isHovered ? 'z-50' : 'z-10'}
                 `}
                 style={{
