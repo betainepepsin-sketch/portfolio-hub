@@ -1,11 +1,63 @@
+
 @import "tailwindcss";
 
 html,
 body,
 #root {
   height: 100%;
+  width: 100%;
   margin: 0;
   overflow: hidden;
   overscroll-behavior: none;
   background-color: #080d16;
+}
+
+/* =========================================
+   Portfolio Hub - 8 Module Layout
+========================================= */
+
+.hub-menu-nav {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.hub-menu-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-menu-button {
+  height: clamp(84px, 7.1vw, 102px);
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* 緊密排列，保留細微間隔 */
+
+.hub-menu-button + .hub-menu-button {
+  margin-top: clamp(-42px, -2.92vw, -34px);
+}
+
+/* =========================================
+   Short viewport - prevent bottom clipping
+========================================= */
+
+@media (max-height: 620px) {
+  .hub-menu-nav {
+    max-height: calc(100dvh - 16px);
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .hub-menu-button {
+    height: clamp(58px, 12vh, 76px);
+  }
+
+  .hub-menu-button + .hub-menu-button {
+    margin-top: clamp(-32px, -5vh, -26px);
+  }
 }

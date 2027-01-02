@@ -1,3 +1,4 @@
+```tsx
 import { useEffect, useRef, useState } from 'react';
 import type { WheelEvent, PointerEvent } from 'react';
 
@@ -56,7 +57,8 @@ const MENU_ITEMS: HubMenuItem[] = [
     id: 'lottery',
     label: '三星彩預測模型',
     src: '/images/Gemini_07.webp',
-    to: '/lottery-3star',
+    to: 'https://three-star-predictor.vercel.app/',
+    external: true,
   },
   {
     id: 'github',
@@ -101,10 +103,12 @@ export default function App() {
 
     return () => {
       html.style.overflow = previousHtml.overflow;
-      html.style.overscrollBehavior = previousHtml.overscrollBehavior;
+      html.style.overscrollBehavior =
+        previousHtml.overscrollBehavior;
 
       body.style.overflow = previousBody.overflow;
-      body.style.overscrollBehavior = previousBody.overscrollBehavior;
+      body.style.overscrollBehavior =
+        previousBody.overscrollBehavior;
       body.style.position = previousBody.position;
       body.style.width = previousBody.width;
     };
@@ -132,24 +136,22 @@ export default function App() {
 
     setScrollPos((prev) => {
       const next = prev + e.deltaY * 0.006;
-
       return Math.max(-1.85, Math.min(1.85, next));
     });
   };
 
-  // 滑鼠移動控制 3D 傾斜（恢復原本阻尼手感）
+  // 滑鼠移動控制 3D 傾斜
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
     if (!expanded || !navRef.current) return;
-
     if (e.pointerType === 'touch') return;
 
     const rect = navRef.current.getBoundingClientRect();
 
-    const ratio = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+    const ratio =
+      (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
 
     setScrollPos((prev) => {
       const next = prev * 0.25 + ratio * 1.8;
-
       return Math.max(-1.85, Math.min(1.85, next));
     });
   };
@@ -187,10 +189,7 @@ export default function App() {
         touchAction: 'pan-y',
       }}
     >
-      {/* ====================================
-          背景圖片
-      ==================================== */}
-
+      {/* 背景圖片 */}
       <div
         className="
           pointer-events-none
@@ -220,10 +219,7 @@ export default function App() {
         "
       />
 
-      {/* ====================================
-          Welcome 主按鈕
-      ==================================== */}
-
+      {/* Welcome 主按鈕 */}
       <button
         type="button"
         aria-label="Welcome Explore"
@@ -266,31 +262,30 @@ export default function App() {
         />
       </button>
 
-      {/* ====================================
-          8 顆模組按鈕
-      ==================================== */}
-
+      {/* 8 顆模組按鈕 */}
       <section
         className={`
           absolute
           z-20
-          left-[51%]
-          top-[46%]
+          left-1/2
+          bottom-[calc(env(safe-area-inset-bottom)+8px)]
           w-[88vw]
           max-w-[760px]
-          -translate-x-1/2
-          transition-all
+          transition-[transform,opacity]
           duration-[1400ms]
           ease-[cubic-bezier(0.16,1,0.3,1)]
           ${
             expanded
-              ? 'translate-y-0 opacity-100'
-              : 'pointer-events-none -translate-y-16 opacity-0'
+              ? 'opacity-100'
+              : 'pointer-events-none opacity-0'
           }
         `}
         style={{
           perspective: '1200px',
           visibility: expanded ? 'visible' : 'hidden',
+          transform: expanded
+            ? 'translateX(-50%)'
+            : 'translate(-50%, 4rem)',
         }}
       >
         <nav
@@ -301,30 +296,39 @@ export default function App() {
           onPointerLeave={handlePointerLeave}
           className="
             flex
-            max-h-[72vh]
             flex-col
             items-center
             overflow-x-hidden
             overflow-y-auto
             px-4
-            py-3
+            pt-3
+            pb-1
             [scrollbar-width:none]
             [&::-webkit-scrollbar]:hidden
           "
           style={{
+            boxSizing: 'border-box',
+            maxHeight:
+              'calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)',
             perspective: '1200px',
             transformStyle: 'preserve-3d',
             overscrollBehavior: 'contain',
+            touchAction: 'pan-y',
           }}
         >
           {MENU_ITEMS.map((item, index) => {
             const isHovered = hoveredId === item.id;
 
-            const position = index - (MENU_ITEMS.length - 1) / 2;
+            const position =
+              index - (MENU_ITEMS.length - 1) / 2;
 
-            const rotation = isHovered ? 0 : position * scrollPos * 10;
+            const rotation = isHovered
+              ? 0
+              : position * scrollPos * 10;
 
-            const depth = isHovered ? 56 : -Math.abs(position) * 5;
+            const depth = isHovered
+              ? 56
+              : -Math.abs(position) * 5;
 
             return (
               <button
@@ -353,11 +357,15 @@ export default function App() {
                   transition-[transform,filter]
                   duration-150
                   ease-out
-                  ${index > 0 ? '-mt-[22px] sm:-mt-[28px]' : ''}
+                  h-[clamp(58px,9.5dvh,84px)]
+                  sm:h-[clamp(84px,10vw,102px)]
                   ${isHovered ? 'z-50' : 'z-10'}
                 `}
                 style={{
-                  height: 'clamp(84px, 10vw, 102px)',
+                  marginTop:
+                    index === 0
+                      ? '0px'
+                      : 'clamp(-42px, -4.2dvh, -23px)',
 
                   transform: `
                     rotateX(${rotation.toFixed(2)}deg)
@@ -366,7 +374,6 @@ export default function App() {
                   `,
 
                   transformStyle: 'preserve-3d',
-
                   transformOrigin: 'center center',
 
                   filter: isHovered
@@ -374,7 +381,7 @@ export default function App() {
                     : 'drop-shadow(0 2px 4px rgba(0,0,0,0.45))',
                 }}
               >
-                {/* 原始模組素材，不額外添加框線、光暈層或徽章 */}
+                {/* 保留原始素材，不額外添加框線或徽章 */}
                 <img
                   src={item.src}
                   alt={item.label}
@@ -399,3 +406,4 @@ export default function App() {
     </main>
   );
 }
+```
