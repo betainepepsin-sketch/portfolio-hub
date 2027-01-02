@@ -1,4 +1,4 @@
-```tsx
+
 import { useEffect, useRef, useState } from 'react';
 import type { WheelEvent, PointerEvent } from 'react';
 
@@ -406,4 +406,3 @@ export default function App() {
     </main>
   );
 }
-```
